@@ -6,6 +6,7 @@
 #include "piece.h"
 #include "position.h"
 #include "move.h"
+#include <vector>
 
 using namespace std; 
 
@@ -17,7 +18,7 @@ class Board {
     // we are using polymorphism here, where we refer to the piece by its base class. 
     unique_ptr<Piece> chessBoard[8][8]; 
     Position enPassantTarget;
-    
+
 public: 
     Board();
     ~Board();
@@ -41,6 +42,9 @@ public:
     // check if the move can be performed (we need to figure out the move first) 
     bool movePiece(Move m, int turn);
     bool isLegalMove(Move m, int player) const;
+    
+    //for the computer to determine the best moves
+    std::vector<Move> getLegalMoves(int player) const;
 
     // Figure out a way to have a list of all the possible moves. 
 

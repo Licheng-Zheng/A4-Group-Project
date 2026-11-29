@@ -117,11 +117,6 @@ vector<Move> Pawn::getValidMoves(const Board &board) const {
     }
 
     return moves; 
-
-    // FIGURE OUT HOW WE'RE GONNA GET PROMOPIECES TO WORK 
-    // Need to figure out how we are representing promotions in the move class. 
-    char promoPieces[4] = {'Q', 'R', 'B', 'N'};
-
 } 
 
 

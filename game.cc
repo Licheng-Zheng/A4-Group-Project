@@ -2,6 +2,7 @@
 #include "computerlevel1.h"
 #include "computerlevel2.h"
 #include "computerlevel3.h"
+#include "computerlevel4.h"
 
 Game::Game(const std::string &white, const std::string &black, const Board &start, int firstTurn, std:: ostream &out) : board{start}, white{white}, black{black}, colour{firstTurn}, state{PLAYING} , out{out} {
     out << board;
@@ -51,26 +52,9 @@ int Game::level(int player) const {
 
 bool Game::isComputerTurn() const {return level(colour) != 0; }
 
-//gathers a list of all the legal moves on the current board
-std::vector<Move> Game::legalMoves(int player) const {
-    std::vector<Move> moves;
-    for (int r = 0; r < 8; ++r) {
-        for (int c = 0; c < 8; ++c) {
-            //checks if its empty or the pieces belong to the other player
-            const Piece *p = board.getPieceAt(Position{r,c});
-            if (!p || p->getColour() != player) continue;
-            for (Move m : p->getValidMoves(board)) { //loops through all the moves for that piece
-                m.isCapture = board.getPieceAt(m.next) != nullptr; //scouts for captureable pieces
-                moves.push_back(m);
-            }
-        }
-    }
-    return moves;
-}
-
 //picks the best move the computer can make depending on the level
 bool Game::computerMove() {
-    std::vector<Move> moves = legalMoves(colour);
+    std::vector<Move> moves = board.getLegalMoves(colour);
     if (moves.empty()) return false; //returns false if there no moves to player
     int other = (colour == 0) ? 1: 0;
 
@@ -91,7 +75,8 @@ bool Game::computerMove() {
     //hands stuff over to the computer class to deal with and pick the move
     if (lvl == 1) chosen = chooseLevel1(moves);
     else if (lvl == 2) chosen = chooseLevel2(level2);
-    else chosen = chooseLevel3(level3);
+    else if (lvl == 3) chosen = chooseLevel3(level3);
+    else chosen = chooseLevel4(board, colour);
     return move(chosen); //performs the move
 }
 

@@ -83,6 +83,23 @@ const Piece* Board::getPieceAt(Position p) const {
     return chessBoard[p.row][p.col].get();
 }
 
+//gathers a list of all the legal moves on the current board
+std::vector<Move> Board::getLegalMoves(int player) const {
+    std::vector<Move> moves;
+    for (int r = 0; r < 8; ++r) {
+        for (int c = 0; c < 8; ++c) {
+            //checks if its empty or the pieces belong to the other player
+            const Piece *p = getPieceAt(Position{r,c});
+            if (!p || p->getColour() != player) continue;
+            for (Move m : p->getValidMoves(*this)) { //loops through all the moves for that piece
+                m.isCapture = getPieceAt(m.next) != nullptr; //scouts for captureable pieces
+                moves.push_back(m);
+            }
+        }
+    }
+    return moves;
+}
+
 void Board::print(ostream& out) const {
     for (int r = 0; r < 8; ++r) { //row top to bottom
         out << (8-r) << ' '; //prints num on the side
@@ -274,7 +291,7 @@ bool Board::isLegalMove(Move m, int player) const {
     // getting the valid moves of the piece and see if our mvoe is one of the valid ones
     vector<Move> validMoves = p->getValidMoves(*this); 
 
-    for (auto i=0; i<validMoves.size(); i++) {
+    for (size_t i=0; i<validMoves.size(); i++) {
         // Because we didnt define a == operator for Moves, I am comparing it here
         bool sameStart = (validMoves[i].prev.row == m.prev.row &&
                           validMoves[i].prev.col == m.prev.col);
