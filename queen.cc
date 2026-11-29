@@ -1,17 +1,11 @@
-#include "queen.h "
+#include "queen.h"
 #include "piece.h"
 #include <vector> 
+#include "board.h"
 using namespace std; 
 
 
-Queen::Queen(int colour, Position pos) {  // sets its own position. Constructs it so that it is at this position. 
-    // created elsewhere, just need to set the information now 
-
-    this -> colour = colour; 
-    
-    // Need to create a copy function for position for this to work
-    this -> Position = Position; 
-}
+Queen::Queen(int colour, Position pos) : Piece{colour, pos} {}
 
 // need to create the move class as well
 vector<Move> Queen::getValidMoves(const Board &board) const {
@@ -25,7 +19,7 @@ vector<Move> Queen::getValidMoves(const Board &board) const {
     // the starting position 
     Position start = getPosition(); 
 
-    int directions[4][2] = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}}; 
+    int directions[8][2] = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}}; 
 
     for (int i=0; i<8; i++) {
         int row_change = directions[i][0]; 
@@ -36,7 +30,7 @@ vector<Move> Queen::getValidMoves(const Board &board) const {
 
         // stay within the board, doesn't hit another piece of the same color. 0 indexing, so it goes from 0 to 7 
         while (new_r>=0 && new_r <8 && new_c>=0 && new_c <8) {
-            Position new_pos{new_r, new_c}; 
+            Position target{new_r, new_c}; 
             const Piece *occupant = board.getPieceAt(target); 
 
             // if we hit our own colour do not add it as a possible position. 
@@ -51,7 +45,7 @@ vector<Move> Queen::getValidMoves(const Board &board) const {
             temporaryBoard.removePiece(start); 
 
             // add in our piece into the new position (in case the new position also blocks a check at the original piece blocks)
-            temporaryBoard.placePiece(this, target);
+            temporaryBoard.placePiece(make_unique<Queen>(*this), target);
 
             // THE IS IN CHECK CANNOT CALL THE BISHOP VALID MOVES OR ELSE THERE WILL BE A LOOP
             if (!temporaryBoard.isInCheck(this -> getColour())) {
@@ -64,18 +58,18 @@ vector<Move> Queen::getValidMoves(const Board &board) const {
                 break; 
             }
 
-            new_r++; 
-            new_c++; 
+            new_r += row_change;
+            new_c += col_change;
         }
     }
-    
+
     return moves;
 } 
 
 
 char Queen::getSymbol() const {
     if (colour == 1) {
-        return 'q"' 
+        return 'q'; 
     }
     return 'Q'; 
 }

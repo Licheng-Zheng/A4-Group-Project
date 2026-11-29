@@ -19,7 +19,7 @@ Position Position::convert(const std::string &s) {
 bool Position::isValid() const { return col >= 0 && col < 8 && row >= 0 && row <8;}
 
 std::string Position::toString() const {
-    if (!isValid()) return "burger";
+    if (!isValid()) return "Invalid Position";
     std::string s;
     
     //convert a position back into letters using the inverse of convert() basically

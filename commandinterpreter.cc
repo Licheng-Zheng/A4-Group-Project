@@ -11,7 +11,7 @@
 
 Commandinterpreter::Commandinterpreter() : game{nullptr}, whiteScore{0}, blackScore{0}, startTurn(0) { startBoard.initDefaultBoard(); }
 
-Commandinterpreter::~Commandinterpreter() {delete game;}
+Commandinterpreter::~Commandinterpreter() {}
 
 //used in setup to create pieces
 std::unique_ptr<Piece> createPiece(char c, Position p) {
@@ -66,7 +66,7 @@ void Commandinterpreter::beginGame(std::istream &args, std::ostream &out) {
         out << "Please use: game (human or computer1-4) (human or computer1-4)" << std::endl;
         return;
     }
-    game = new Game{white, black, startBoard, startTurn, out};
+    game = std::make_unique<Game>(white, black, startBoard, startTurn, out);
     startBoard.initDefaultBoard();
     startTurn = 0;
 }
@@ -77,10 +77,25 @@ void Commandinterpreter::makeMove(std::istream &args, std::ostream &out) {
         return;
     }
     std::string prev;
+    
+    //deals with "move" - usually used if the user mistypes or its the computers turn
     if (!(args >> prev)) {
-        out << "no computer play yet" << std::endl;
+        if (!game->isComputerTurn()) {
+            out << "Human's turn" << std::endl;
+            return;
+        }
+        //checks if the computer can even play
+        if (!game->computerMove()) out << "No legal moves for the computer" << std::endl;
+        checkEnd();
         return;
     }
+
+    //if player tries to move when its the computer's turn
+    if (game->isComputerTurn()) {
+        out << "It's the computer's turn, please type move" << std::endl;
+        return;
+    }
+
     //copies user's input into a position then set move m
     std::string next;
     args >> next;
@@ -133,6 +148,7 @@ void Commandinterpreter::setup(std::istream &in, std::ostream &out) {
                 out << "Invalid input - Please use: - (square)" << std::endl;
                 continue;
             }
+            if (!startBoard.getPieceAt(p)) continue; //check if theres a piece there
             startBoard.removePiece(p);
             out << startBoard;
         } else if (command == "=") {
@@ -144,6 +160,11 @@ void Commandinterpreter::setup(std::istream &in, std::ostream &out) {
             }
             startTurn = (colour == "white") ? 0 : 1;
         } else if (command == "done") {
+            //checks for a valid setup board
+            if (!startBoard.isValidSetup()) {
+                out << "Setup Invalid - please have only 1 king each, no pawns on row 1 or 8 and no king in check" << std::endl;
+                continue;
+            }
         out << "Ending setup mode" << std::endl;
         return;
         } else {
@@ -163,7 +184,6 @@ void Commandinterpreter::checkEnd() {
         whiteScore += 0.5;
         blackScore += 0.5;
     }
-    delete game;
     game = nullptr;
 }
 

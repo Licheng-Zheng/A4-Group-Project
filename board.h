@@ -3,6 +3,9 @@
 
 #include <iostream> 
 #include <memory> 
+#include "piece.h"
+#include "position.h"
+#include "move.h"
 
 using namespace std; 
 
@@ -13,7 +16,8 @@ class Board {
     // unique_ptr comes from the memory library. Piece is an abstract class, so we can't create objects
     // we are using polymorphism here, where we refer to the piece by its base class. 
     unique_ptr<Piece> chessBoard[8][8]; 
-
+    Position enPassantTarget;
+    
 public: 
     Board();
     ~Board();

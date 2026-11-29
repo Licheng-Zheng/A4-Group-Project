@@ -1,20 +1,14 @@
 #include "pawn.h"
 #include "piece.h"
+#include "board.h"
 #include <vector> 
 using namespace std; 
 
 
-Pawn::Pawn(int colour, Position pos) {  // sets its own position. Constructs it so that it is at this position. 
-    // created elsewhere, just need to set the information now 
-
-    this -> colour = colour; 
-    
-    // Need to create a copy function for position for this to work
-    this -> Position = Position; 
-}
+Pawn::Pawn(int colour, Position pos) : Piece{colour, pos} {}
 
 // need to create the move class as well
-vector<Move> Pawn::(const Board &board) const {
+vector<Move> Pawn::getValidMoves(const Board &board) const {
     // this needs to simulate all the possible moves for the piece to do, then check if it results in a position that is not doable
 
     // need completely custom code essentially because capturing and movement are different 
@@ -40,20 +34,20 @@ vector<Move> Pawn::(const Board &board) const {
     }
 
     // checking if the pawn can move forward 
-    int newRow = start.row + dir;
-    if (newRow >= 0 && oneStepRow < 8) {
+    int oneStepRow = start.row + dir;
+    if (oneStepRow >= 0 && oneStepRow < 8) {
         Position oneStep{oneStepRow, start.col};
 
         // can only move onto an empty square (to move forward)
         if (board.getPieceAt(oneStep) == nullptr) {
-            candidateTargets.push_back(oneStep);
+            possiblePositions.push_back(oneStep);
 
             int twoStepRow = start.row + (2 * dir);
             if (!getHasMoved() && start.row == startRow && twoStepRow >= 0 && twoStepRow < 8) {
                 Position twoStep{twoStepRow, start.col};
                 // already checked if the space directly forward is clear for onestep
                 if (board.getPieceAt(twoStep) == nullptr) {
-                    candidateTargets.push_back(twoStep);
+                    possiblePositions.push_back(twoStep);
                 }
             }
         }
@@ -77,7 +71,7 @@ vector<Move> Pawn::(const Board &board) const {
             if (occupant != nullptr && occupant->getColour() != myColour) {
                 Board tempBoard = board;
                 tempBoard.removePiece(start);
-                tempBoard.placePiece(this->clone(), target);
+                tempBoard.placePiece(make_unique<Pawn>(*this), target);
 
                 // Verify King safety before adding the capture
                 if (!tempBoard.isInCheck(myColour)) {
@@ -107,14 +101,22 @@ vector<Move> Pawn::(const Board &board) const {
         Board tempBoard = board;
         tempBoard.removePiece(start);
         tempBoard.removePiece(Position{start.row, epTarget.col}); 
-        tempBoard.placePiece(this->clone(), epTarget);
+        tempBoard.placePiece(make_unique<Pawn>(*this), epTarget);
 
         if (!tempBoard.isInCheck(myColour)) {
             moves.push_back(Move{start, epTarget});
         }
     }
     
-    return Moves; 
+    //converts to moves
+    for (Position target : possiblePositions) {
+        Board temp = board;
+        temp.removePiece(start);
+        temp.placePiece(make_unique<Pawn>(*this), target);
+        if (!temp.isInCheck(myColour)) moves.push_back(Move{start, target, target.row == promotionRow ? 'Q' : '\0'});
+    }
+
+    return moves; 
 
     // FIGURE OUT HOW WE'RE GONNA GET PROMOPIECES TO WORK 
     // Need to figure out how we are representing promotions in the move class. 
@@ -125,7 +127,7 @@ vector<Move> Pawn::(const Board &board) const {
 
 char Pawn::getSymbol() const {
     if (colour == 1) {
-        return 'p"' 
+        return 'p'; 
     }
     return 'P'; 
 }

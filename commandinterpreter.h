@@ -5,9 +5,10 @@
 #include <string>
 #include "game.h"
 #include "board.h"
+#include <memory>
 
 class Commandinterpreter {
-    Game *game;
+    std::unique_ptr<Game> game;
     double whiteScore;
     double blackScore;
     Board startBoard;

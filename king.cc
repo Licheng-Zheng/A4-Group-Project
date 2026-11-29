@@ -1,17 +1,11 @@
 #include "king.h"
 #include "piece.h"
 #include <vector> 
+#include "board.h"
 using namespace std; 
 
-
-King::King(int colour, Position pos) {  // sets its own position. Constructs it so that it is at this position. 
-    // created elsewhere, just need to set the information now 
-
-    this -> colour = colour; 
-    
-    // Need to create a copy function for position for this to work
-    this -> Position = Position; 
-}
+// sets its own position. Constructs it so that it is at this position. 
+King::King(int colour, Position pos) : Piece(colour, pos) {}
 
 // need to create the move class as well
 vector<Move> King::getValidMoves(const Board &board) const {
@@ -39,15 +33,15 @@ vector<Move> King::getValidMoves(const Board &board) const {
         // outside
         
         if (!(new_r>=0 && new_r <8 && new_c>=0 && new_c <8)) {
-            break;
+            continue;
         }
 
-        Position new_pos{new_r, new_c}; 
+        Position target{new_r, new_c}; 
         const Piece *occupant = board.getPieceAt(target); 
 
         // if we hit our own colour do not add it as a possible position. 
         if (occupant != nullptr && occupant->getColour() == this -> getColour()) {
-            break;
+            continue;
         }
 
         Move possibleMove{start, target}; 
@@ -57,7 +51,7 @@ vector<Move> King::getValidMoves(const Board &board) const {
         temporaryBoard.removePiece(start); 
 
         // add in our piece into the new position (in case the new position also blocks a check at the original piece blocks)
-        temporaryBoard.placePiece(this, target);
+        temporaryBoard.placePiece(make_unique<King>(*this), target);
 
         // THE IS IN CHECK CANNOT CALL THE BISHOP VALID MOVES OR ELSE THERE WILL BE A LOOP
         if (!temporaryBoard.isInCheck(this -> getColour())) {
@@ -90,7 +84,7 @@ vector<Move> King::getValidMoves(const Board &board) const {
         if (kingPos.row == homeRow && kingPos.col == 4 &&
             !board.isSquareAttacked(kingPos, opponent)) {
 
-            Piece *farRook = board.getPieceAt(Position{kingPos.row, 0});
+            const Piece *farRook = board.getPieceAt(Position{kingPos.row, 0});
             if (farRook != nullptr &&
                 farRook->getSymbol() == expectedRook &&
                 !farRook->getHasMoved()) {
@@ -131,5 +125,5 @@ char King::getSymbol() const {
     if (colour == 1) {
         return 'k'; 
     }
-    return 'K"' 
+    return 'K'; 
 }
