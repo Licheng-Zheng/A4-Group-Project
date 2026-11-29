@@ -3,9 +3,7 @@
 
 #include <iostream> 
 #include <memory> 
-#include "piece.h"
-#include "position.h"
-#include "move.h"
+
 using namespace std; 
 
 // will need to figure out the move, piece, position and other classes and what is required
