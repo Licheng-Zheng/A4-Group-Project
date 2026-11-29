@@ -3,9 +3,10 @@
 
 #include <iostream> 
 #include <memory> 
-#include "Piece.h"
-#include "Position.h"
-#include "Move.h" 
+#include "piece.h"
+#include "position.h"
+#include "move.h"
+#include <vector>
 
 using namespace std; 
 
@@ -16,6 +17,7 @@ class Board {
     // unique_ptr comes from the memory library. Piece is an abstract class, so we can't create objects
     // we are using polymorphism here, where we refer to the piece by its base class. 
     unique_ptr<Piece> chessBoard[8][8]; 
+    Position enPassantTarget;
 
 public: 
     Board();
@@ -38,15 +40,18 @@ public:
     bool isValidSetup() const;
 
     // check if the move can be performed (we need to figure out the move first) 
-    bool movePiece(Move m, Colour turn);
-    bool isLegalMove(Move m, Colour player) const;
+    bool movePiece(Move m, int turn);
+    bool isLegalMove(Move m, int player) const;
+    
+    //for the computer to determine the best moves
+    std::vector<Move> getLegalMoves(int player) const;
 
     // Figure out a way to have a list of all the possible moves. 
 
-    bool isInCheck(Colour player) const;
-    bool isCheckmate(Colour player) const;
-    bool isStalemate(Colour player) const;
-    bool isSquareAttacked(Position pos, Colour byPlayer) const;
+    bool isInCheck(int player) const;
+    bool isCheckmate(int player) const;
+    bool isStalemate(int player) const;
+    bool isSquareAttacked(Position pos, int byPlayer) const;
 
     // helpoer functions
     const Piece *getPieceAt(Position pos) const;

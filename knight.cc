@@ -1,17 +1,11 @@
-#include "knight.h "
+#include "knight.h"
 #include "piece.h"
 #include <vector> 
+#include "board.h"
 using namespace std; 
 
 
-Knight::Knight(int colour, Position pos) : Piece(colour, pos) {  // sets its own position. Constructs it so that it is at this position. 
-    // created elsewhere, just need to set the information now 
-
-    this -> colour = colour; 
-    
-    // Need to create a copy function for position for this to work
-    this -> Position = Position; 
-}
+Knight::Knight(int colour, Position pos) : Piece(colour, pos) {}
 
 // need to create the move class as well
 vector<Move> Knight::getValidMoves(const Board &board) const {
@@ -27,7 +21,7 @@ vector<Move> Knight::getValidMoves(const Board &board) const {
     // the starting position 
     Position start = getPosition(); 
 
-    int directions[8][2] = {{-2, -1}, {-2, 1}, {-1, -2}, {-1, 2}, {1, 2}, {1, -2} {2, 1}, {2, -1}}; 
+    int directions[8][2] = {{-2, -1}, {-2, 1}, {-1, -2}, {-1, 2}, {1, 2}, {1, -2}, {2, 1}, {2, -1}}; 
 
 
     for (int i=0; i<8; i++) {
@@ -42,12 +36,12 @@ vector<Move> Knight::getValidMoves(const Board &board) const {
             continue; // goes off the map, so move onto the next possible position 
         }
 
-        Position new_pos{new_r, new_c}; 
+        Position target{new_r, new_c}; 
         const Piece *occupant = board.getPieceAt(target); 
 
         // if we hit our own colour do not add it as a possible position. 
         if (occupant != nullptr && occupant->getColour() == this -> getColour()) {
-            break;
+            continue;
         }
 
         Move possibleMove{start, target}; 
@@ -72,7 +66,7 @@ vector<Move> Knight::getValidMoves(const Board &board) const {
 
 char Knight::getSymbol() const {
     if (colour == 1) {
-        return 'n' 
+        return 'n';
     }
-    return 'N' 
+    return 'N';
 }

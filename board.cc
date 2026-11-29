@@ -7,6 +7,9 @@
 #include "pawn.h"
 #include <memory>
 #include <string>
+#include "piece.h"
+#include "position.h"
+#include "move.h"
 using namespace std;
 
 Board::Board() {}
@@ -31,6 +34,7 @@ Board::Board(const Board &other) {
             chessBoard[r][c]->setHasMoved(p->getHasMoved());
         }
     }
+    enPassantTarget = other.enPassantTarget;
 }
 
 void Board::initDefaultBoard() {
@@ -40,26 +44,26 @@ void Board::initDefaultBoard() {
         }
     }
     //places all the pieces
-    this->placePiece(make_unique<Rook>(0, Position{0, 0}), Position{0,0});
-    this->placePiece(make_unique<Knight>(0, Position{1, 0}), Position{1, 0});
-    this->placePiece(make_unique<Bishop>(0, Position{2, 0}), Position{2, 0});
-    this->placePiece(make_unique<Queen>(0, Position{3, 0}), Position{3, 0});
-    this->placePiece(make_unique<King>(0, Position{4, 0}), Position{4, 0});
-    this->placePiece(make_unique<Bishop>(0, Position{5, 0}), Position{5, 0});
-    this->placePiece(make_unique<Knight>(0, Position{6, 0}), Position{6, 0});
-    this->placePiece(make_unique<Rook>(0, Position{7, 7}), Position{7,7});
-    this->placePiece(make_unique<Rook>(1, Position{0, 7}), Position{0,7});
-    this->placePiece(make_unique<Knight>(1, Position{1, 7}), Position{1, 7});
-    this->placePiece(make_unique<Bishop>(1, Position{2, 7}), Position{2, 7});
-    this->placePiece(make_unique<Queen>(1, Position{3, 7}), Position{3, 7});
-    this->placePiece(make_unique<King>(1, Position{4, 7}), Position{4, 7});
-    this->placePiece(make_unique<Bishop>(1, Position{5, 7}), Position{5, 7});
-    this->placePiece(make_unique<Knight>(1, Position{6, 7}), Position{6, 7});
-    this->placePiece(make_unique<Rook>(1, Position{7, 7}), Position{7,7});
+    placePiece(make_unique<Rook>(0, Position{7, 0}), Position{7, 0});
+    placePiece(make_unique<Knight>(0, Position{7, 1}), Position{7, 1});
+    placePiece(make_unique<Bishop>(0, Position{7, 2}), Position{7, 2});
+    placePiece(make_unique<Queen>(0, Position{7, 3}), Position{7, 3});
+    placePiece(make_unique<King>(0, Position{7, 4}), Position{7, 4});
+    placePiece(make_unique<Bishop>(0, Position{7, 5}), Position{7, 5});
+    placePiece(make_unique<Knight>(0, Position{7, 6}), Position{7, 6});
+    placePiece(make_unique<Rook>(0, Position{7, 7}), Position{7, 7});
+    placePiece(make_unique<Rook>(1, Position{0, 0}), Position{0, 0});
+    placePiece(make_unique<Knight>(1, Position{0, 1}), Position{0, 1});
+    placePiece(make_unique<Bishop>(1, Position{0, 2}), Position{0, 2});
+    placePiece(make_unique<Queen>(1, Position{0, 3}), Position{0, 3});
+    placePiece(make_unique<King>(1, Position{0, 4}), Position{0, 4});
+    placePiece(make_unique<Bishop>(1, Position{0, 5}), Position{0, 5});
+    placePiece(make_unique<Knight>(1, Position{0, 6}), Position{0, 6});
+    placePiece(make_unique<Rook>(1, Position{0, 7}), Position{0, 7});
     //places pawns
     for (int c = 0; c < 8; ++c) {
-        placePiece(make_unique<Pawn>(0, Position{c,1}), Position{c, 1});
-        placePiece(make_unique<Pawn>(1, Position{c, 6}), Position{c, 6});
+        placePiece(make_unique<Pawn>(0, Position{6,c}), Position{6, c});
+        placePiece(make_unique<Pawn>(1, Position{1, c}), Position{1, c});
     }
 }
 
@@ -79,27 +83,44 @@ const Piece* Board::getPieceAt(Position p) const {
     return chessBoard[p.row][p.col].get();
 }
 
+//gathers a list of all the legal moves on the current board
+std::vector<Move> Board::getLegalMoves(int player) const {
+    std::vector<Move> moves;
+    for (int r = 0; r < 8; ++r) {
+        for (int c = 0; c < 8; ++c) {
+            //checks if its empty or the pieces belong to the other player
+            const Piece *p = getPieceAt(Position{r,c});
+            if (!p || p->getColour() != player) continue;
+            for (Move m : p->getValidMoves(*this)) { //loops through all the moves for that piece
+                m.isCapture = getPieceAt(m.next) != nullptr; //scouts for captureable pieces
+                moves.push_back(m);
+            }
+        }
+    }
+    return moves;
+}
+
 void Board::print(ostream& out) const {
-    for (int r = 7; r >=0; --r) { //row top to bottom
-        out << (r+1) << ' '; //prints num on the side
+    for (int r = 0; r < 8; ++r) { //row top to bottom
+        out << (8-r) << ' '; //prints num on the side
         for (int c = 0; c < 8; ++c) {//col left to right
             const Piece *p = chessBoard[r][c].get();
             if (p) out << p->getSymbol();
-            else if ((r + c) % 2 == 0) out << "_"; //checks if its on board
+            else if ((r + c) % 2 == 1) out << "_"; //checks if its on board
             else out << ' ';
         }
         out << endl;
     }
-    out << endl << " abcdefgh" << endl; //letter row at the bottom
+    out << endl << "  abcdefgh" << endl; //letter row at the bottom
 }
 
 // this is figured out elsewhere by the pawn logic and then put into here to be returned
-Position Board::getEnPassantTarget() {
+Position Board::getEnPassantTarget() const {
     return enPassantTarget; 
 }
 
 // Cannot call the valid moves for pieces because then its an infinite loop (they call this function)
-bool Board::isSquareAttacked(Position pos, int theEnemy) {
+bool Board::isSquareAttacked(Position pos, int theEnemy) const {
     // theEnemy is same thing as colour
     // just checking if any of the pieces can hit this square 
 
@@ -110,27 +131,27 @@ bool Board::isSquareAttacked(Position pos, int theEnemy) {
     int attackingPawnRow = 0; 
     // if the enemy is white. They attack upwards
     if (theEnemy == 0) {
-        attackingPawnRow = pos.row - 1; 
+        attackingPawnRow = pos.row + 1; 
     } else {
         // otherwise it is a black pawn that can attack it from a different dfirection
-        attackingPawnRow = pos.row + 1; 
+        attackingPawnRow = pos.row - 1; 
     }
 
     char pawnColour; 
     if (theEnemy == 0) {
-        pawnColour = 'p'; // it is the other pawn colour that could attack this
+        pawnColour = 'P'; // it is the other pawn colour that could attack this
     } else {
-        pawnColour = 'P'; 
+        pawnColour = 'p'; 
     }
     
     Position first{attackingPawnRow, pos.col - 1}; 
-    if (getPieceAt(first) != nullptr && getPieceAt(first) == expectedPawn) {
+    if (getPieceAt(first) != nullptr && getPieceAt(first)->getSymbol() == pawnColour) {
         // the pawn is attacking the square
         return true; 
     } 
 
-    Position second{attackingPawnRow, pos.col - 1}; 
-    if (getPieceAt(second) != nullptr && getPieceAt(second) == expectedPawn) {
+    Position second{attackingPawnRow, pos.col + 1}; 
+    if (getPieceAt(second) != nullptr && getPieceAt(second)->getSymbol() == pawnColour) {
         // the pawn is attacking the square
         return true; 
     } 
@@ -138,9 +159,9 @@ bool Board::isSquareAttacked(Position pos, int theEnemy) {
     // checking for all of the possible knight attack s
     char knightColour; 
     if (theEnemy == 0) {
-        pawnColour = 'n'; 
+        knightColour = 'N'; 
     } else {
-        pawnColour = 'N'; 
+        knightColour = 'n'; 
     }
 
     int knight_squares[8][2] = {
@@ -149,8 +170,8 @@ bool Board::isSquareAttacked(Position pos, int theEnemy) {
     };
 
     for (int i = 0; i < 8; ++i) {
-        Position to_be_attacked{pos.col + knight_squares[i][1], pos.row + knight_squares[i][0]};
-        const Piece *p = getPieceAt(kPos);
+        Position to_be_attacked{pos.row + knight_squares[i][1], pos.col + knight_squares[i][0]};
+        const Piece *p = getPieceAt(to_be_attacked);
 
         // if there is a bad knight at that position, then it is being attacked
         if (p != nullptr && p->getSymbol() == knightColour) {
@@ -170,7 +191,7 @@ bool Board::isSquareAttacked(Position pos, int theEnemy) {
     int king_squares[8][2] = {{-1, -1}, {-1, 0}, {-1, 1}, { 0, -1}, { 0, 1}, { 1, -1}, { 1, 0}, { 1, 1}};
 
     for (int i = 0; i < 8; ++i) {
-        Position to_be_attacked{pos.col + king_squares[i][1], pos.row + king_squares[i][0]};
+        Position to_be_attacked{pos.row + king_squares[i][1], pos.col + king_squares[i][0]};
         const Piece *p = getPieceAt(to_be_attacked);
 
         if (p != nullptr && p->getSymbol() == kingColour) {
@@ -198,7 +219,7 @@ bool Board::isSquareAttacked(Position pos, int theEnemy) {
         int c = pos.col + straight_dirs[i][1];
 
         while (r >= 0 && r < 8 && c >= 0 && c < 8) {
-            Position current{c, r};
+            Position current{r, c};
             const Piece *p = getPieceAt(current);
 
             if (p != nullptr) {
@@ -232,7 +253,7 @@ bool Board::isSquareAttacked(Position pos, int theEnemy) {
         int c = pos.col + diag_dirs[i][1];
 
         while (r >= 0 && r < 8 && c >= 0 && c < 8) {
-            Position current{c, r};
+            Position current{r, c};
             const Piece *p = getPieceAt(current);
 
             if (p != nullptr) {
@@ -252,45 +273,15 @@ bool Board::isSquareAttacked(Position pos, int theEnemy) {
     return false;
 }
 
-bool Board::isInCheck(int myColor) {
-    char myColorKing; 
-    int enemyColor; 
-    // if im white, my king is K
-    if (this -> player == 0) {
-        myKing = 'K'; 
-        enemyColor = 1; 
-    } else {
-        myKing = 'k'; 
-        theEnemy = 0; 
-    }
-
-    // finding where my king is 
-
-    for (int r = 0; r < 8; r++) {
-        for (int c = 0; c < 8; c++) {
-            Position current_checking{r, c}; 
-            Piece *p = getPieceAt(current); 
-
-            if (p != nullptr && p->getSymbol() == myKing) {
-                // if my king is the current position (and there has to be a king for it to be a valid setup)
-                return isSquareAttacked(current, theEnemy); 
-                // if the square is being attacked is true, than true is returned
-            }
-        }
-    }
-    return false; 
-    // in case there is no king (no king is found), then false gets returned
-}
-
 // MAKE SURE ITS COMPATIBLE WITH MOVE CLASS
-bool Board::iosLegalMove(Move m, int player) {
+bool Board::isLegalMove(Move m, int player) const {
     // position already checks it, not sure if this is necessary
     if (!m.prev.isValid() || !m.next.isValid()) {
         return false; 
     }
 
     // get the piece at the point that we want to move 
-    Piece *p = getPieceAt(m.prev); 
+    const Piece *p = getPieceAt(m.prev); 
     if (p == nullptr || p->getColour() != player) {
         return false; 
     }
@@ -300,7 +291,7 @@ bool Board::iosLegalMove(Move m, int player) {
     // getting the valid moves of the piece and see if our mvoe is one of the valid ones
     vector<Move> validMoves = p->getValidMoves(*this); 
 
-    for (auto i=0; i<validMoves.size(); i++) {
+    for (size_t i=0; i<validMoves.size(); i++) {
         // Because we didnt define a == operator for Moves, I am comparing it here
         bool sameStart = (validMoves[i].prev.row == m.prev.row &&
                           validMoves[i].prev.col == m.prev.col);
@@ -319,11 +310,11 @@ bool Board::iosLegalMove(Move m, int player) {
 
 // can just use the isSquareAttacked
 
-bool Board::isInCheck(int playerColour) {
+bool Board::isInCheck(int playerColour) const {
     char myKing; 
     int theEnemy; 
 
-    if (playuer ==0) {
+    if (playerColour ==0) {
         myKing = 'K'; 
         theEnemy = 1; 
     } else {
@@ -333,8 +324,8 @@ bool Board::isInCheck(int playerColour) {
 
     for (int r = 0; r < 8; r++) {
         for (int c = 0; c<8; c++) {
-            Position king_current{r, c}; 
-            Piece *p = getPieceAt(current); 
+            Position current{r, c}; 
+            const Piece *p = getPieceAt(current); 
 
             // find my king, and then use the isSquareAttacked funciton to figure out if it is being attacked (and in check)
             if (p != nullptr && p->getSymbol() == myKing) {
@@ -345,7 +336,7 @@ bool Board::isInCheck(int playerColour) {
     return false; 
 }
 
-bool Board::isCheckmate(int player) {
+bool Board::isCheckmate(int player) const {
     // needs to be in check, and also stalemate
 
     if (!isInCheck(player)) {
@@ -359,7 +350,7 @@ bool Board::isCheckmate(int player) {
     for (int r=0; r<8; r++) {
         for (int c=0; c<8; c++) {
             Position current{r, c}; 
-            Piece *p = getPieceAt(current); 
+            const Piece *p = getPieceAt(current); 
 
             if (p != nullptr && p->getColour() == player) {
                 vector<Move> validMoves = p-> getValidMoves(*this); 
@@ -374,14 +365,14 @@ bool Board::isCheckmate(int player) {
     return true; // if no valid moves, then its checkmate 
 }   
 
-bool Board::isStalemate(int player) {
+bool Board::isStalemate(int player) const {
     if (isInCheck(player)) {
         return false;
     }
 
     for (int r = 0; r < 8; ++r) {
         for (int c = 0; c < 8; ++c) {
-            Position current{c, r};
+            Position current{r, c};
             const Piece *p = getPieceAt(current);
 
             if (p != nullptr && p->getColour() == player) {
@@ -410,7 +401,7 @@ bool Board::movePiece(Move m, int turn) {
         m.next.col != m.prev.col &&
         getPieceAt(m.next) == nullptr) {
 
-        Position capturedPawnPos{m.next.col, m.prev.row};
+        Position capturedPawnPos{m.prev.row, m.next.col};
         removePiece(capturedPawnPos);
     }
 
@@ -423,38 +414,38 @@ bool Board::movePiece(Move m, int turn) {
     if (sym == 'K' || sym == 'k') {
         if (m.next.col - m.prev.col == 2) {
             chessBoard[m.prev.row][7]->setHasMoved(true);
-            placePiece(move(chessBoard[m.prev.row][7]), Position{5, m.prev.row});
+            placePiece(move(chessBoard[m.prev.row][7]), Position{m.prev.row, 5});
         } else if (m.prev.col - m.next.col == 2) {
             chessBoard[m.prev.row][0]->setHasMoved(true);
-            placePiece(move(chessBoard[m.prev.row][0]), Position{3, m.prev.row});
+            placePiece(move(chessBoard[m.prev.row][0]), Position{m.prev.row,3});
         }
     }
 
     // figure out which direction teh pawn is going in, and if it reaches teh end then it promotes
     int promotionRow;
     if (turn == 0) {
-        promotionRow = 7;
-    } else {
         promotionRow = 0;
-    }
-
-    unique_ptr<Piece> promoted;
-    if (choice == 'Q' || choice == 'q') {
-        promoted = make_unique<Queen>(turn, m.next);
-    } else if (choice == 'R' || choice == 'r') {
-        promoted = make_unique<Rook>(turn, m.next);
-    } else if (choice == 'B' || choice == 'b') {
-        promoted = make_unique<Bishop>(turn, m.next);
-    } else if (choice == 'N' || choice == 'n') {
-        promoted = make_unique<Knight>(turn, m.next);
     } else {
-        promoted = make_unique<Queen>(turn, m.next);
+        promotionRow = 7;
     }
-
-    // not sure when this is ever necessary, but set it to false I guess
-    promoted->setHasMoved(false);
-    placePiece(move(promoted), m.next);
-
+    if ((sym == 'P' || sym == 'p') && m.next.row == promotionRow) {
+        char choice = m.promotion;
+        unique_ptr<Piece> promoted;
+        if (choice == 'Q' || choice == 'q') {
+            promoted = make_unique<Queen>(turn, m.next);
+        } else if (choice == 'R' || choice == 'r') {
+            promoted = make_unique<Rook>(turn, m.next);
+        } else if (choice == 'B' || choice == 'b') {
+            promoted = make_unique<Bishop>(turn, m.next);
+        } else if (choice == 'N' || choice == 'n') {
+            promoted = make_unique<Knight>(turn, m.next);
+        } else {
+            promoted = make_unique<Queen>(turn, m.next);
+        }
+        // not sure when this is ever necessary, but set it to false I guess
+        promoted->setHasMoved(false);
+        placePiece(move(promoted), m.next);
+    }
     // if a pawn moved forward twice, then we can only let it en passant immediately afterwards. (set to false afterwards)
     enPassantTarget = Position{-1, -1};
 
@@ -464,7 +455,7 @@ bool Board::movePiece(Move m, int turn) {
         int skippedRow = (m.prev.row + m.next.row) / 2;
 
         // this target is enpssantable
-        enPassantTarget = Position{m.prev.col, skippedRow};
+        enPassantTarget = Position{skippedRow, m.prev.col};
     }
     // forgot what this function even does :| 
 
@@ -473,7 +464,7 @@ bool Board::movePiece(Move m, int turn) {
 }
 
 // checks if correct number of kings, pawns are not in teh correct possition (second to seventh row) no checks. and then we're done
-bool Board::isValidSetup() {
+bool Board::isValidSetup() const {
     // can only be one of each (and cannot be 0)
     int whiteKings = 0; 
     int blackKings = 0; 
@@ -484,7 +475,7 @@ bool Board::isValidSetup() {
 
             Position current{r, c}; 
 
-            Piece *p = getPieceAt(current); 
+            const Piece *p = getPieceAt(current); 
             
             // nothing here so nothing to check
             if (p == nullptr) {
@@ -522,7 +513,7 @@ bool Board::isValidSetup() {
     
 }
 
-osteram& operator<<(ostream &out, const Board &b) {
+ostream& operator<<(ostream &out, const Board &b) {
     b.print(out);
     return out;
 }

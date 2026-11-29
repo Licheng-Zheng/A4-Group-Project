@@ -1,6 +1,6 @@
 #include "position.h"
 
-Position::Position(int col, int row) : col {col}, row{row} {}
+Position::Position(int row, int col) : row{row}, col{col} {}
 
 Position Position::convert(const std::string &s) {
     Position p;
@@ -12,19 +12,19 @@ Position Position::convert(const std::string &s) {
 
     //converts letters into index on board by comparing distance
     p.col = c - 'a';
-    p.row = r - '1';
+    p.row = '8' - r;
     return p;
 }
 
 bool Position::isValid() const { return col >= 0 && col < 8 && row >= 0 && row <8;}
 
 std::string Position::toString() const {
-    if (!isValid()) return "burger";
+    if (!isValid()) return "Invalid Position";
     std::string s;
     
     //convert a position back into letters using the inverse of convert() basically
     char c = 'a' + col;
-    char r = '1' + row;
+    char r = '8' - row;
     s += c;
     s += r;
     return s;

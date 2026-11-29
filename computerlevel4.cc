@@ -53,7 +53,7 @@ int evaluateBoard(const Board &board, int botColor) {
     for (int r = 0; r < 8; ++r) {
         for (int c = 0; c < 8; ++c) {
             Position pos{r, c};
-            Piece *p = board.getPieceAt(pos); 
+            const Piece *p = board.getPieceAt(pos); 
 
             if (p == nullptr) {
                 continue; 
@@ -65,7 +65,7 @@ int evaluateBoard(const Board &board, int botColor) {
     }
     // returns the piece values of every piece on the board. Kings balance out, will only important when the king is in danger (which is what we want an evaluator to notice)
     // white wants positive, black wants negative
-    if (botColor == 1) {
+    if (botColor == 0) {
         return score;
     } 
     return -score; 
@@ -79,7 +79,7 @@ Move chooseLevel4(Board &board, int botColour) {
 
     if (selfMoves.empty()) {
         // if we check for checkmate first, then this will never happen, because there being no moves is one of the checks for checkmate, stalemate
-        throw runetime_error("no moves, this should never happen"); // this is what level 3 used, so i put this here too 
+        throw runtime_error("no moves, this should never happen"); // this is what level 3 used, so i put this here too 
         
     }
 
@@ -93,7 +93,7 @@ Move chooseLevel4(Board &board, int botColour) {
         // for ever move in self moves, we simulate the moves, then figure out the best move to be made by the opponent
         Board boardAfterMove = board; // copying board to simulate it and see opponents move
 
-        boardAfterMove.makeMove(selfMove); 
+        boardAfterMove.movePiece(selfMove, botColour); 
 
         vector<Move> opponentMoves = boardAfterMove.getLegalMoves(opponentColour); 
 
@@ -111,7 +111,7 @@ Move chooseLevel4(Board &board, int botColour) {
             // figure out the opponents best move   
             for (Move &oppMove : opponentMoves) {
                 Board boardAfterReply = boardAfterMove; 
-                boardAfterReply.makeMove(oppMove); 
+                boardAfterReply.movePiece(oppMove, opponentColour); 
 
                 int replyScore = evaluateBoard(boardAfterReply, botColour); 
                 worstScoreAfterOpponent = min(worstScoreAfterOpponent, replyScore);
