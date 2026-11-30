@@ -1,3 +1,4 @@
+
 #include "game.h"
 #include "computerlevel1.h"
 #include "computerlevel2.h"
@@ -10,10 +11,32 @@ Game::Game(const std::string &white, const std::string &black, const Board &star
 }
 
 bool Game::move(const Move &m) {
-    if (!board.movePiece(m, colour)) return false;
+    if (!board.isLegalMove(m, colour)) return false;
+
+    // Save the board before making a successful move
+    history.saveState(board, colour);
+
+    if (!board.movePiece(m, colour)) {
+        history.undoMove(board, colour);
+        return false;
+    }
+
     out << board;
     colour = colour==0 ? 1 : 0;
     printStatus();
+    return true;
+}
+
+// undoes the most recent move
+bool Game::undoMove() {
+    if (!history.undoMove(board, colour)) {
+        return false;
+    }
+
+    state = PLAYING;
+    out << board;
+    printStatus();
+
     return true;
 }
 
