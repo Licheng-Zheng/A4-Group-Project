@@ -25,7 +25,10 @@ public:
 
     // the copy operator, we need this so we can create a board, try out a move, see if its valid without overwriting anything
     Board(const Board &other);
-
+    
+    //copy assignemtn for undo feature
+    Board &operator=(const Board &other);
+    
     // fills out the board with the starting position
     void initDefaultBoard();
 
