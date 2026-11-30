@@ -69,6 +69,7 @@ void Commandinterpreter::beginGame(std::istream &args, std::ostream &out) {
     game = std::make_unique<Game>(white, black, startBoard, startTurn, out);
     startBoard.initDefaultBoard();
     startTurn = 0;
+    checkEnd();
 }
 
 void Commandinterpreter::makeMove(std::istream &args, std::ostream &out) {

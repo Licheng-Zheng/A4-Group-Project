@@ -6,6 +6,7 @@
 
 Game::Game(const std::string &white, const std::string &black, const Board &start, int firstTurn, std:: ostream &out) : board{start}, white{white}, black{black}, colour{firstTurn}, state{PLAYING} , out{out} {
     out << board;
+    printStatus(); // checks initial position for game end condition
 }
 
 bool Game::move(const Move &m) {

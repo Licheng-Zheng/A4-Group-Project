@@ -103,8 +103,11 @@ std::vector<Move> Board::getLegalMoves(int player) const {
             //checks if its empty or the pieces belong to the other player
             const Piece *p = getPieceAt(Position{r,c});
             if (!p || p->getColour() != player) continue;
-            for (Move m : p->getValidMoves(*this)) { //loops through all the moves for that piece
-                m.isCapture = getPieceAt(m.next) != nullptr; //scouts for captureable pieces
+            for (Move m : p->getValidMoves(*this)) { //loops through all the moves
+		char sym = p->getSymbol(); // helps computer player with en passant
+		bool enPassant = (sym == 'P' || sym == 'p') && m.prev.col != m.next.col && getPieceAt(m.next) == nullptr;
+
+		m.isCapture = getPieceAt(m.next) != nullptr || enPassant;
                 moves.push_back(m);
             }
         }
