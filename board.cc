@@ -37,6 +37,18 @@ Board::Board(const Board &other) {
     enPassantTarget = other.enPassantTarget;
 }
 
+Board &Board::operator=(const Board &other) {
+    if (this == &other) return *this;
+    Board copy{other};
+    for (int r = 0; r < 8; ++r) {
+        for (int c = 0; c < 8; ++c) {
+            chessBoard[r][c] = std::move(copy.chessBoard[r][c]);
+        }
+    } 
+    enPassantTarget = copy.enPassantTarget;
+    return *this;
+}
+
 void Board::initDefaultBoard() {
     for (int r = 0; r < 8; ++r) { //wipes out the board, saftey check for setup mode
         for (int c = 0; c < 8; ++c) {
