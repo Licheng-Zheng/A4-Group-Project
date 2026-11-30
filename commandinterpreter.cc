@@ -36,11 +36,17 @@ void Commandinterpreter::start(std::istream &in, std::ostream &out) {
 
         //checks the command and runs the approiate functions
         if (command == "game") {
-            beginGame(args, out);
-        } else if (command == "move") {
-            makeMove(args, out);
+    	    beginGame(args, out);
+	} else if (command == "move") {
+    	    makeMove(args, out);
+	} else if (command == "undo") {
+    	    if (!game) {
+        	out << "No game is running" << std::endl;
+    	    } else if (!game->undoMove()) {
+                out << "No moves to undo" << std::endl;
+    	    }
         } else if (command == "resign") {
-            if (!game) { //checks if theres a game running using its pointer
+            if (!game) {
                 out << "No game is running" << std::endl;
             } else {
                 game->endGame();

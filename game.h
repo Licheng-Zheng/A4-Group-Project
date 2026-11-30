@@ -4,6 +4,7 @@
 #include <string>
 #include "move.h"
 #include "board.h"
+#include "movehistory.h"
 
 const int PLAYING = 0;
 const int W_Win = 1;
@@ -12,6 +13,7 @@ const int DRAW = 3;
 
 class Game {
     Board board;
+    MoveHistory history;
     std::string white;
     std::string black;
     int colour;
@@ -30,6 +32,7 @@ class Game {
         bool isComputerTurn() const;
         bool computerMove();
         bool move(const Move&m);
+        bool undoMove();
         void endGame();
         int getState() const;
         int getTurn() const;
