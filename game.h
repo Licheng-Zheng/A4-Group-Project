@@ -2,9 +2,11 @@
 #define GAME_H
 #include <iostream>
 #include <string>
+#include <vector>
 #include "move.h"
 #include "board.h"
 #include "movehistory.h"
+#include "openings.h"
 
 const int PLAYING = 0;
 const int W_Win = 1;
@@ -14,6 +16,8 @@ const int DRAW = 3;
 class Game {
     Board board;
     MoveHistory history;
+    Openings openingBook;
+    std::vector<Move> playedMoves;
     std::string white;
     std::string black;
     int colour;

@@ -13,13 +13,15 @@ Game::Game(const std::string &white, const std::string &black, const Board &star
 bool Game::move(const Move &m) {
     if (!board.isLegalMove(m, colour)) return false;
 
-    // Save the board before making a successful move
+    // saves the board before making a successful move
     history.saveState(board, colour);
 
     if (!board.movePiece(m, colour)) {
         history.undoMove(board, colour);
         return false;
     }
+
+    playedMoves.push_back(m);
 
     out << board;
     colour = colour==0 ? 1 : 0;
@@ -31,6 +33,10 @@ bool Game::move(const Move &m) {
 bool Game::undoMove() {
     if (!history.undoMove(board, colour)) {
         return false;
+    }
+
+    if (!playedMoves.empty()) {
+        playedMoves.pop_back();
     }
 
     state = PLAYING;
@@ -80,6 +86,17 @@ bool Game::isComputerTurn() const {return level(colour) != 0; }
 bool Game::computerMove() {
     std::vector<Move> moves = board.getLegalMoves(colour);
     if (moves.empty()) return false; //returns false if there no moves to player
+
+    int lvl = level(colour);
+
+    // tries an opening move before using the normal algorithm
+    Move openingMove;
+    if (lvl == 4 && openingBook.getNextMove(playedMoves, openingMove)) {
+        if (board.isLegalMove(openingMove, colour)) {
+            return move(openingMove);
+        }
+    }
+
     int other = (colour == 0) ? 1: 0;
 
     //list of moves for the computer
@@ -94,7 +111,7 @@ bool Game::computerMove() {
         level2.push_back(Level2MoveEvaluation{m, check});
         level3.push_back(MoveEvaluation{m, safe, check});
     }
-    int lvl = level(colour);
+
     Move chosen;
     //hands stuff over to the computer class to deal with and pick the move
     if (lvl == 1) chosen = chooseLevel1(moves);
