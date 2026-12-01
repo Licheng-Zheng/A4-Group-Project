@@ -1,10 +1,10 @@
 #include <iostream>
 #include <cstdlib>
-#include <ctime>
+#include <random>
 #include "commandinterpreter.h"
 
 int main() {
-    std::srand(std::time(nullptr)); // program wasnt properly using random
+    std::srand(std::random_device{}()); // seed random moves at startup
 
     Commandinterpreter c;
     c.start(std::cin, std::cout);

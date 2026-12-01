@@ -7,6 +7,7 @@
 #include "pawn.h"
 #include <memory>
 #include <string>
+#include <utility>
 #include "piece.h"
 #include "position.h"
 #include "move.h"
@@ -422,17 +423,17 @@ bool Board::movePiece(Move m, int turn) {
 
     // necessary for rooks and kings for castling
     p->setHasMoved(true);
-    placePiece(move(chessBoard[m.prev.row][m.prev.col]), m.next);
+    placePiece(std::move(chessBoard[m.prev.row][m.prev.col]), m.next);
 
     // if the King moved 2 columns horizontally, it had to be a castle. Also needs to move the rook in that direction. 
     // we're assuming we're allowed to castle (determine  by some other function)
     if (sym == 'K' || sym == 'k') {
         if (m.next.col - m.prev.col == 2) {
             chessBoard[m.prev.row][7]->setHasMoved(true);
-            placePiece(move(chessBoard[m.prev.row][7]), Position{m.prev.row, 5});
+            placePiece(std::move(chessBoard[m.prev.row][7]), Position{m.prev.row, 5});
         } else if (m.prev.col - m.next.col == 2) {
             chessBoard[m.prev.row][0]->setHasMoved(true);
-            placePiece(move(chessBoard[m.prev.row][0]), Position{m.prev.row,3});
+            placePiece(std::move(chessBoard[m.prev.row][0]), Position{m.prev.row,3});
         }
     }
 
@@ -459,7 +460,7 @@ bool Board::movePiece(Move m, int turn) {
         }
         // not sure when this is ever necessary, but set it to false I guess
         promoted->setHasMoved(false);
-        placePiece(move(promoted), m.next);
+        placePiece(std::move(promoted), m.next);
     }
     // if a pawn moved forward twice, then we can only let it en passant immediately afterwards. (set to false afterwards)
     enPassantTarget = Position{-1, -1};

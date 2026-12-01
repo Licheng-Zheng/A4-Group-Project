@@ -6,8 +6,6 @@
 #include "move.h"
 #include "board.h" 
 
-using namespace std; 
-
 struct MoveEvaluation4 {
     Move move;
     int capturedPieceValue;
