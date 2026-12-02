@@ -1,5 +1,6 @@
 #include "openings.h"
 #include <cstdlib>
+#include <string>
 
 // helper to make a move with chess notation
 Move makeOpeningMove(const std::string &from, const std::string &to) {
