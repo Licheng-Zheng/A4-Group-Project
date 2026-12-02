@@ -2,18 +2,31 @@
 #define GAME_H
 #include <iostream>
 #include <string>
+#include <vector>
 #include "move.h"
 #include "board.h"
+#include "movehistory.h"
+#include "openings.h"
 
 const int PLAYING = 0;
 const int W_Win = 1;
 const int B_Win = 2;
 const int DRAW = 3;
 
+enum class PlayerType {
+    Human,
+    Computer1,
+    Computer2,
+    Computer3,
+    Computer4
+};
+
 class Game {
     Board board;
-    std::string white;
-    std::string black;
+    MoveHistory history;
+    Openings openingBook;
+    std::vector<Move> playedMoves;
+    PlayerType players[2];
     int colour;
     int state;
     std::ostream &out;
@@ -25,14 +38,16 @@ class Game {
     int level(int player) const;
 
     public:
-        Game(const std::string &white, const std::string &black, const Board &start, int firstTurn, std::ostream &out);
-
+        Game(PlayerType white, PlayerType black, const Board &start, int firstTurn, std::ostream &out, bool useOpeningBook);
         bool isComputerTurn() const;
         bool computerMove();
         bool move(const Move&m);
+        bool undoMove();
         void endGame();
         int getState() const;
         int getTurn() const;
+	void setOpeningBookEnabled(bool enabled);
+	void printHistory() const;
 };
 
 #endif

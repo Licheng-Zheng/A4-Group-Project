@@ -113,7 +113,17 @@ vector<Move> Pawn::getValidMoves(const Board &board) const {
         Board temp = board;
         temp.removePiece(start);
         temp.placePiece(make_unique<Pawn>(*this), target);
-        if (!temp.isInCheck(myColour)) moves.push_back(Move{start, target, target.row == promotionRow ? 'Q' : '\0'});
+
+        if (!temp.isInCheck(myColour)) {
+            if (target.row == promotionRow) {
+                char promoPieces[4] = {'Q', 'R', 'B', 'N'};
+                for (int j = 0; j < 4; ++j) {
+                    moves.push_back(Move{start, target, promoPieces[j]});
+                }
+            } else {
+                moves.push_back(Move{start, target});
+            }
+        }
     }
 
     return moves; 

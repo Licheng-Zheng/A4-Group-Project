@@ -9,7 +9,15 @@
 #include "knight.h"
 #include "pawn.h"
 
-Commandinterpreter::Commandinterpreter() : game{nullptr}, whiteScore{0}, blackScore{0}, startTurn(0) { startBoard.initDefaultBoard(); }
+PlayerType parsePlayerType(const std::string &player) {
+    if (player == "computer1") return PlayerType::Computer1;
+    if (player == "computer2") return PlayerType::Computer2;
+    if (player == "computer3") return PlayerType::Computer3;
+    if (player == "computer4") return PlayerType::Computer4;
+    return PlayerType::Human;
+}
+
+Commandinterpreter::Commandinterpreter() : game{nullptr}, whiteScore{0}, blackScore{0}, startTurn(0), customSetup{false} { startBoard.initDefaultBoard(); }
 
 Commandinterpreter::~Commandinterpreter() {}
 
@@ -36,11 +44,39 @@ void Commandinterpreter::start(std::istream &in, std::ostream &out) {
 
         //checks the command and runs the approiate functions
         if (command == "game") {
-            beginGame(args, out);
-        } else if (command == "move") {
-            makeMove(args, out);
+    	    beginGame(args, out);
+	} else if (command == "move") {
+    	    makeMove(args, out);
+	} else if (command == "undo") {
+    	    if (!game) {
+        	out << "No game is running" << std::endl;
+    	    } else if (!game->undoMove()) {
+                out << "No moves to undo" << std::endl;
+    	    }
+        } else if (command == "book") {
+            std::string setting;
+
+            if (!game) {
+                out << "No game is running" << std::endl;
+            } else if (!(args >> setting)) {
+                out << "Please use: book (on or off)" << std::endl;
+            } else if (setting == "on") {
+                game->setOpeningBookEnabled(true);
+                out << "Opening book enabled" << std::endl;
+            } else if (setting == "off") {
+                game->setOpeningBookEnabled(false);
+                out << "Opening book disabled" << std::endl;
+            } else {
+                out << "Please use: book (on or off)" << std::endl;
+            }
+        } else if (command == "history") {
+            if (!game) {
+                out << "No game is running" << std::endl;
+            } else {
+                game->printHistory();
+            }
         } else if (command == "resign") {
-            if (!game) { //checks if theres a game running using its pointer
+            if (!game) {
                 out << "No game is running" << std::endl;
             } else {
                 game->endGame();
@@ -66,9 +102,15 @@ void Commandinterpreter::beginGame(std::istream &args, std::ostream &out) {
         out << "Please use: game (human or computer1-4) (human or computer1-4)" << std::endl;
         return;
     }
-    game = std::make_unique<Game>(white, black, startBoard, startTurn, out);
+    PlayerType whiteType = parsePlayerType(white);
+    PlayerType blackType = parsePlayerType(black);
+    bool useOpeningBook = !customSetup && startTurn == 0;
+
+    game = std::make_unique<Game>(whiteType, blackType, startBoard, startTurn, out, useOpeningBook);
     startBoard.initDefaultBoard();
     startTurn = 0;
+    customSetup = false;
+    checkEnd();
 }
 
 void Commandinterpreter::makeMove(std::istream &args, std::ostream &out) {
@@ -139,6 +181,7 @@ void Commandinterpreter::setup(std::istream &in, std::ostream &out) {
                 continue;
             }
             startBoard.placePiece(createPiece(c,p), p);
+	    customSetup = true;
             out << startBoard;
         } else if (command == "-") {
             std::string square;
@@ -150,6 +193,7 @@ void Commandinterpreter::setup(std::istream &in, std::ostream &out) {
             }
             if (!startBoard.getPieceAt(p)) continue; //check if theres a piece there
             startBoard.removePiece(p);
+	    customSetup = true;
             out << startBoard;
         } else if (command == "=") {
             std::string colour;

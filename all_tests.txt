@@ -1,0 +1,3272 @@
+=== demo/badinput.in ===
+mvoe e2 e4
+burger
+move e2 e4
+game hhhhhhhh human
+game human human
+move z9 e4
+move e2
+move e2 e4 gfgdsfgsdfg
+move e2 e4
+move f7 f6
+move d1 h5
+setup
+resign
+game human computer1
+move e2 e4
+move d2 d4
+game human human
+resign
+
+--- OUTPUT ---
+Invalid command: mvoe
+Invalid command: burger
+No game is running
+Please use: game (human or computer1-4) (human or computer1-4)
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+Invalid position
+Invalid position
+Not a valid promotion type
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppppp pp
+6  _ _ p _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppppp pp
+6  _ _ p _
+5 _ _ _ _Q
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNB KBNR
+
+  abcdefgh
+Black is in check.
+Can't use setup while a game is running
+White wins!
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+It's the computer's turn, please type move
+A game is already running
+White wins!
+Final Score:
+White: 2
+Black: 0
+
+
+=== demo/basics.in ===
+game human human
+move e2 e4
+move e2 e5
+move e7 e5
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+Illegal move
+8 rnbqkbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+Final Score:
+White: 0
+Black: 0
+
+
+=== demo/bookANDhistory.in ===
+game computer4 computer4
+book off
+move
+move
+history
+book on
+undo
+undo
+move
+move
+history
+resign
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+Opening book disabled
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _P_ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppppp pp
+6  _ _ p _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _P_ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+Move History:
+1. d2 -> d3
+2. f7 -> f6
+Opening book enabled
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _P_ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ P _ _
+3 _ _ _ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppp pppp
+6  _ _ _ _
+5 _ _p_ _ 
+4  _ P _ _
+3 _ _ _ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+Move History:
+1. d2 -> d4
+2. d7 -> d5
+Black wins!
+Final Score:
+White: 0
+Black: 1
+
+
+=== demo/castling.in ===
+game human human
+move e2 e4
+move e7 e5
+move g1 f3
+move b8 c6
+move f1 c4
+move g8 f6
+move e1 g1
+resign
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _P_ _
+3 _ _ _N_ 
+2 PPPP PPP
+1 RNBQKB_R
+
+  abcdefgh
+8 r_bqkbnr
+7 pppp_ppp
+6  _n_ _ _
+5 _ _ p _ 
+4  _ _P_ _
+3 _ _ _N_ 
+2 PPPP PPP
+1 RNBQKB_R
+
+  abcdefgh
+8 r_bqkbnr
+7 pppp_ppp
+6  _n_ _ _
+5 _ _ p _ 
+4  _B_P_ _
+3 _ _ _N_ 
+2 PPPP PPP
+1 RNBQK _R
+
+  abcdefgh
+8 r_bqkb r
+7 pppp_ppp
+6  _n_ n _
+5 _ _ p _ 
+4  _B_P_ _
+3 _ _ _N_ 
+2 PPPP PPP
+1 RNBQK _R
+
+  abcdefgh
+8 r_bqkb r
+7 pppp_ppp
+6  _n_ n _
+5 _ _ p _ 
+4  _B_P_ _
+3 _ _ _N_ 
+2 PPPP PPP
+1 RNBQ_RK 
+
+  abcdefgh
+White wins!
+Final Score:
+White: 1
+Black: 0
+
+
+=== demo/check.in ===
+game human human
+move e2 e4
+move f7 f6
+move d1 h5
+move a7 a6
+move e8 f7
+move g7 g6
+resign
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppppp pp
+6  _ _ p _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppppp pp
+6  _ _ p _
+5 _ _ _ _Q
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNB KBNR
+
+  abcdefgh
+Black is in check.
+Illegal move
+Illegal move
+8 rnbqkbnr
+7 ppppp _p
+6  _ _ pp_
+5 _ _ _ _Q
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNB KBNR
+
+  abcdefgh
+Black wins!
+Final Score:
+White: 0
+Black: 1
+
+
+=== demo/checkmate.in ===
+game human human
+move f2 f3
+move e7 e5
+move g2 g4
+move d8 h4
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _P_ 
+2 PPPPP_PP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _ _ _
+3 _ _ _P_ 
+2 PPPPP_PP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _ _P_
+3 _ _ _P_ 
+2 PPPPP_ P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnb_kbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _ _Pq
+3 _ _ _P_ 
+2 PPPPP_ P
+1 RNBQKBNR
+
+  abcdefgh
+Checkmate! Black wins!
+Final Score:
+White: 0
+Black: 1
+
+
+=== demo/computer.in ===
+game computer2 computer4
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+move
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _P_
+3 _ _ _ _ 
+2 PPPPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppp pppp
+6  _ p _ _
+5 _ _ _ _ 
+4  _ _ _P_
+3 _ _ _ _ 
+2 PPPPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6  _ p _ _
+5 p _ _ P 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6  _ p _ _
+5 p _ _ P 
+4  P _ _ _
+3 _ _ _ _ 
+2 P_PPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  p _ _ _
+3 _ _ _ _ 
+2 P_PPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  pP_ _ _
+3 _ _ _ _ 
+2 P_ PPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rn qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  pP_ _b_
+3 _ _ _ _ 
+2 P_ PPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rn qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 QpP_ _b_
+3 _ _ _ _ 
+2 P_ PPP P
+1 RNB KBNR
+
+  abcdefgh
+Black is in check.
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 rpP_ _b_
+3 _ _ _ _ 
+2 P_ PPP P
+1 RNB KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 rpP_ _b_
+3 N _ _ _ 
+2 P_ PPP P
+1 R B KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 r_P_ _b_
+3 p _ _ _ 
+2 P_ PPP P
+1 R B KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 r_P_ _b_
+3 B _ _ _ 
+2 P_ PPP P
+1 R _ KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  _P_ _b_
+3 r _ _ _ 
+2 P_ PPP P
+1 R _ KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _b_
+3 r _ _ _ 
+2 P_ _PP P
+1 R _ KBNR
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _b_
+3 r _ _ _ 
+2 P_ _PP P
+1 R _ KBNR
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _b_
+3 r _ _ _B
+2 P_ _PP P
+1 R _ K NR
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _ _
+3 r _ _ _b
+2 P_ _PP P
+1 R _ K NR
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _ _
+3 r _ _ _N
+2 P_ _PP P
+1 R _ K _R
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _ _r
+2 P_ _PP P
+1 R _ K _R
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _ _r
+2 P_ _PP P
+1 R _ _K_R
+
+  abcdefgh
+8  n q bnr
+7 _ppkpp_p
+6  _ p _p_
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _ _r
+2 P_ _PP P
+1 R _ _K_R
+
+  abcdefgh
+8  n q bnr
+7 _ppkpp_p
+6  _ p _p_
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _P_r
+2 P_ _P_ P
+1 R _ _K_R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _P_r
+2 P_ _P_ P
+1 R _ _K_R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _P_r
+2 P_ _PK P
+1 R _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ Pr
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 R _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ Pr
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _R_ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _R_ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _Rpkpp_p
+6 n_ p _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _Rp pp_p
+6 n_kp _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ R pp_p
+6 n_kp _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+Black is in check.
+8  _ q bnr
+7 _ n pp_p
+6  _kp _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ n pp_p
+6  _kp _p_
+5 _ _P_ r 
+4  _P_ _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+Black is in check.
+8  _ q bnr
+7 _ nkpp_p
+6  _ p _p_
+5 _ _P_ r 
+4  _P_ _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ nkpp_p
+6  _ p _p_
+5 _ _P_ r 
+4  _P_ _ _
+3 _ _ PP_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ _P_ r 
+4  _P_ _ _
+3 _ _ PP_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ _P_ r 
+4  _P_P_ _
+3 _ _ _P_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 nq p _p_
+5 _ _P_ r 
+4  _P_P_ _
+3 _ _ _P_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+White is in check.
+8  _ _ bnr
+7 _ _kpp_p
+6 nq p _p_
+5 _ PP_ r 
+4  _ _P_ _
+3 _ _ _P_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ r 
+4  _ _P_ _
+3 _ _ _P_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+White is in check.
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ r 
+4  _ _P_ _
+3 _ _ _P_ 
+2 P_ _ _ P
+1 _ _ _K_R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _P_ 
+2 P_ _ _ P
+1 _ _ _K_R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ _r
+4  _ _P_ _
+3 P _ _P_ 
+2  _ _ _ P
+1 _ _ _K_R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ _P_ _r
+4  _ _P_ _
+3 q _ _P_ 
+2  _ _ _ P
+1 _ _ _K_R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ _P_ _r
+4  _ _P_ _
+3 q _ _P_ 
+2  _ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _P_ 
+2  _ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+White is in check.
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _PK 
+2  _ _ _ P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _PK 
+2  _ _ _ P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _PK 
+2  _ _ _ P
+1 _ _ _ R 
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ _P_ _r
+4  _ _P_ _
+3 _ _ _PK 
+2  _ _ _ P
+1 _ _ _ q 
+
+  abcdefgh
+White is in check.
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ _P_ _r
+4  _ _PK _
+3 _ _ _P_ 
+2  _ _ _ P
+1 _ _ _ q 
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ _P_ _ 
+4  _ _PK r
+3 _ _ _P_ 
+2  _ _ _ P
+1 _ _ _ q 
+
+  abcdefgh
+Checkmate! Black wins!
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+Final Score:
+White: 0
+Black: 1
+
+
+=== demo/endgame.in ===
+game human human
+move f2 f3
+move e7 e5
+move g2 g4
+move d8 h4
+game human human
+resign
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ K f7
++ Q g5
++ k h8
+done
+game human human
+move g5 g6
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _P_ 
+2 PPPPP_PP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _ _ _
+3 _ _ _P_ 
+2 PPPPP_PP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _ _P_
+3 _ _ _P_ 
+2 PPPPP_ P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnb_kbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _ _Pq
+3 _ _ _P_ 
+2 PPPPP_ P
+1 RNBQKBNR
+
+  abcdefgh
+Checkmate! Black wins!
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+Black wins!
+Starting setup mode
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _NBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ BQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _QKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ KBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _BNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _ NR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _ _R
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  PPPPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PPPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _PPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ PPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _PP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ P
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ pppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ pp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ _p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  nbqkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _bqkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ qkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _kbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ bnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _nr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ r
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ _
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ _
+7 _ _ _K_ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ _
+7 _ _ _K_ 
+6  _ _ _ _
+5 _ _ _ Q 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ k
+7 _ _ _K_ 
+6  _ _ _ _
+5 _ _ _ Q 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+Ending setup mode
+8  _ _ _ k
+7 _ _ _K_ 
+6  _ _ _ _
+5 _ _ _ Q 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ k
+7 _ _ _K_ 
+6  _ _ _Q_
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+Stalemate!
+Final Score:
+White: 0.5
+Black: 2.5
+
+
+=== demo/enpassant.in ===
+game human human
+move e2 e4
+move a7 a6
+move e4 e5
+move d7 d5
+move e5 d6
+resign
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _ppppppp
+6 p_ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _ppppppp
+6 p_ _ _ _
+5 _ _ P _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6 p_ _ _ _
+5 _ _pP _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6 p_ P _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+White wins!
+Final Score:
+White: 1
+Black: 0
+
+
+=== demo/humanVScomputer.in ===
+game human computer1
+move e2 e4
+move
+move
+resign
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppppp pp
+6  _ _ p _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+Human's turn
+Black wins!
+Final Score:
+White: 0
+Black: 1
+
+
+=== demo/openingbook.in ===
+game computer4 computer4
+move
+move
+move
+move
+move
+move
+resign
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ P _ _
+3 _ _ _ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppp pppp
+6  _ _ _ _
+5 _ _p_ _ 
+4  _ P _ _
+3 _ _ _ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppp pppp
+6  _ _ _ _
+5 _ _p_ _ 
+4  _PP _ _
+3 _ _ _ _ 
+2 PP _PPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppp _ppp
+6  _ _p_ _
+5 _ _p_ _ 
+4  _PP _ _
+3 _ _ _ _ 
+2 PP _PPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppp _ppp
+6  _ _p_ _
+5 _ _p_ _ 
+4  _PP _ _
+3 _ N _ _ 
+2 PP _PPPP
+1 R BQKBNR
+
+  abcdefgh
+8 rnbqkb r
+7 ppp _ppp
+6  _ _pn _
+5 _ _p_ _ 
+4  _PP _ _
+3 _ N _ _ 
+2 PP _PPPP
+1 R BQKBNR
+
+  abcdefgh
+Black wins!
+Final Score:
+White: 0
+Black: 1
+
+
+=== demo/promotion.in ===
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ K e1
++ k h8
++ P a7
+done
+game human human
+move a7 a8 Q
+resign
+
+--- OUTPUT ---
+Starting setup mode
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _NBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ BQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _QKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ KBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _BNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _ NR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _ _R
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  PPPPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PPPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _PPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ PPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _PP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ P
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ pppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ pp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ _p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  nbqkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _bqkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ qkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _kbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ bnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _nr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ r
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ _
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ _
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ K _ 
+
+  abcdefgh
+8  _ _ _ k
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ K _ 
+
+  abcdefgh
+8  _ _ _ k
+7 P _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ K _ 
+
+  abcdefgh
+Ending setup mode
+8  _ _ _ k
+7 P _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ K _ 
+
+  abcdefgh
+8 Q_ _ _ k
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ K _ 
+
+  abcdefgh
+Black is in check.
+White wins!
+Final Score:
+White: 1
+Black: 0
+
+
+=== demo/setup.in ===
+setup
++ K a3
+done
+- a3
++ P a8
+done
+- a8
+= black
+done
+game human human
+move e2 e4
+move e7 e5
+resign
+
+--- OUTPUT ---
+Starting setup mode
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 K _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+Setup Invalid - please have only 1 king each, no pawns on row 1 or 8 and no king in check
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 Pnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+Setup Invalid - please have only 1 king each, no pawns on row 1 or 8 and no king in check
+8  nbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+Ending setup mode
+8  nbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+Illegal move
+8  nbqkbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+Black wins!
+Final Score:
+White: 0
+Black: 1
+
+
+=== demo/stalemate.in ===
+setup
+- a1
+- b1
+- c1
+- d1
+- e1
+- f1
+- g1
+- h1
+- a2
+- b2
+- c2
+- d2
+- e2
+- f2
+- g2
+- h2
+- a7
+- b7
+- c7
+- d7
+- e7
+- f7
+- g7
+- h7
+- a8
+- b8
+- c8
+- d8
+- e8
+- f8
+- g8
+- h8
++ K f7
++ Q g5
++ k h8
+done
+game human human
+move g5 g6
+
+--- OUTPUT ---
+Starting setup mode
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _NBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ BQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _QKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ KBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _BNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _ NR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _ _R
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  PPPPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _PPPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ PPPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _PPPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ PPP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _PP
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ P
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ pppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ pppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ pp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ _p
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8 rnbqkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  nbqkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _bqkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ qkbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _kbnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ bnr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _nr
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ r
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ _
+7 _ _ _ _ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ _
+7 _ _ _K_ 
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ _
+7 _ _ _K_ 
+6  _ _ _ _
+5 _ _ _ Q 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ k
+7 _ _ _K_ 
+6  _ _ _ _
+5 _ _ _ Q 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+Ending setup mode
+8  _ _ _ k
+7 _ _ _K_ 
+6  _ _ _ _
+5 _ _ _ Q 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+8  _ _ _ k
+7 _ _ _K_ 
+6  _ _ _Q_
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2  _ _ _ _
+1 _ _ _ _ 
+
+  abcdefgh
+Stalemate!
+Final Score:
+White: 0.5
+Black: 0.5
+
+
+=== demo/undo.in ===
+game human human
+move e2 e4
+move e7 e5
+undo
+undo
+undo
+move d2 d4
+resign
+
+--- OUTPUT ---
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppp_ppp
+6  _ _ _ _
+5 _ _ p _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+No moves to undo
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ P _ _
+3 _ _ _ _ 
+2 PPP_PPPP
+1 RNBQKBNR
+
+  abcdefgh
+White wins!
+Final Score:
+White: 1
+Black: 0
+
+

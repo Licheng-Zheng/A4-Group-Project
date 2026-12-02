@@ -1,0 +1,76 @@
+Invalid command: mvoe
+Invalid command: burger
+No game is running
+Please use: game (human or computer1-4) (human or computer1-4)
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+Invalid position
+Invalid position
+Not a valid promotion type
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppppp pp
+6  _ _ p _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppppp pp
+6  _ _ p _
+5 _ _ _ _Q
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNB KBNR
+
+  abcdefgh
+Black is in check.
+Can't use setup while a game is running
+White wins!
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _P_ _
+3 _ _ _ _ 
+2 PPPP PPP
+1 RNBQKBNR
+
+  abcdefgh
+It's the computer's turn, please type move
+A game is already running
+White wins!
+Final Score:
+White: 2
+Black: 0
