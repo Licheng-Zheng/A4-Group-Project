@@ -1,0 +1,789 @@
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPPPP
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 pppppppp
+6  _ _ _ _
+5 _ _ _ _ 
+4  _ _ _P_
+3 _ _ _ _ 
+2 PPPPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppp pppp
+6  _ p _ _
+5 _ _ _ _ 
+4  _ _ _P_
+3 _ _ _ _ 
+2 PPPPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 ppp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6  _ p _ _
+5 p _ _ P 
+4  _ _ _ _
+3 _ _ _ _ 
+2 PPPPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6  _ p _ _
+5 p _ _ P 
+4  P _ _ _
+3 _ _ _ _ 
+2 P_PPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  p _ _ _
+3 _ _ _ _ 
+2 P_PPPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rnbqkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  pP_ _ _
+3 _ _ _ _ 
+2 P_ PPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rn qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  pP_ _b_
+3 _ _ _ _ 
+2 P_ PPP P
+1 RNBQKBNR
+
+  abcdefgh
+8 rn qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 QpP_ _b_
+3 _ _ _ _ 
+2 P_ PPP P
+1 RNB KBNR
+
+  abcdefgh
+Black is in check.
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 rpP_ _b_
+3 _ _ _ _ 
+2 P_ PPP P
+1 RNB KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 rpP_ _b_
+3 N _ _ _ 
+2 P_ PPP P
+1 R B KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 r_P_ _b_
+3 p _ _ _ 
+2 P_ PPP P
+1 R B KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4 r_P_ _b_
+3 B _ _ _ 
+2 P_ PPP P
+1 R _ KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  _P_ _b_
+3 r _ _ _ 
+2 P_ PPP P
+1 R _ KBNR
+
+  abcdefgh
+8  n qkbnr
+7 _pp pppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _b_
+3 r _ _ _ 
+2 P_ _PP P
+1 R _ KBNR
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _b_
+3 r _ _ _ 
+2 P_ _PP P
+1 R _ KBNR
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _b_
+3 r _ _ _B
+2 P_ _PP P
+1 R _ K NR
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _ _
+3 r _ _ _b
+2 P_ _PP P
+1 R _ K NR
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _ _
+3 r _ _ _N
+2 P_ _PP P
+1 R _ K _R
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _ _r
+2 P_ _PP P
+1 R _ K _R
+
+  abcdefgh
+8  n q bnr
+7 _ppkpppp
+6  _ p _ _
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _ _r
+2 P_ _PP P
+1 R _ _K_R
+
+  abcdefgh
+8  n q bnr
+7 _ppkpp_p
+6  _ p _p_
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _ _r
+2 P_ _PP P
+1 R _ _K_R
+
+  abcdefgh
+8  n q bnr
+7 _ppkpp_p
+6  _ p _p_
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _P_r
+2 P_ _P_ P
+1 R _ _K_R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _P_r
+2 P_ _P_ P
+1 R _ _K_R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ P 
+4  _PP _ _
+3 _ _ _P_r
+2 P_ _PK P
+1 R _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ Pr
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 R _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ Pr
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _R_ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ppkpp_p
+6 n_ p _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _R_ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _Rpkpp_p
+6 n_ p _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _Rp pp_p
+6 n_kp _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ R pp_p
+6 n_kp _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+Black is in check.
+8  _ q bnr
+7 _ n pp_p
+6  _kp _p_
+5 _ _ _ r 
+4  _PP _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ n pp_p
+6  _kp _p_
+5 _ _P_ r 
+4  _P_ _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+Black is in check.
+8  _ q bnr
+7 _ nkpp_p
+6  _ p _p_
+5 _ _P_ r 
+4  _P_ _ _
+3 _ _ _P_ 
+2 P_ _PK P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ nkpp_p
+6  _ p _p_
+5 _ _P_ r 
+4  _P_ _ _
+3 _ _ PP_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ _P_ r 
+4  _P_ _ _
+3 _ _ PP_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ q bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ _P_ r 
+4  _P_P_ _
+3 _ _ _P_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 nq p _p_
+5 _ _P_ r 
+4  _P_P_ _
+3 _ _ _P_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+White is in check.
+8  _ _ bnr
+7 _ _kpp_p
+6 nq p _p_
+5 _ PP_ r 
+4  _ _P_ _
+3 _ _ _P_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ r 
+4  _ _P_ _
+3 _ _ _P_ 
+2 P_ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+White is in check.
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ r 
+4  _ _P_ _
+3 _ _ _P_ 
+2 P_ _ _ P
+1 _ _ _K_R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _P_ 
+2 P_ _ _ P
+1 _ _ _K_R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ _r
+4  _ _P_ _
+3 P _ _P_ 
+2  _ _ _ P
+1 _ _ _K_R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ _P_ _r
+4  _ _P_ _
+3 q _ _P_ 
+2  _ _ _ P
+1 _ _ _K_R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ _P_ _r
+4  _ _P_ _
+3 q _ _P_ 
+2  _ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _P_ 
+2  _ _ K P
+1 _ _ _ _R
+
+  abcdefgh
+White is in check.
+8  _ _ bnr
+7 _ _kpp_p
+6 n_ p _p_
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _PK 
+2  _ _ _ P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _PK 
+2  _ _ _ P
+1 _ _ _ _R
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ qP_ _r
+4  _ _P_ _
+3 _ _ _PK 
+2  _ _ _ P
+1 _ _ _ R 
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ _P_ _r
+4  _ _P_ _
+3 _ _ _PK 
+2  _ _ _ P
+1 _ _ _ q 
+
+  abcdefgh
+White is in check.
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ _P_ _r
+4  _ _PK _
+3 _ _ _P_ 
+2  _ _ _ P
+1 _ _ _ q 
+
+  abcdefgh
+8  _ _ bnr
+7 _ _kpp_ 
+6 n_ p _pp
+5 _ _P_ _ 
+4  _ _PK r
+3 _ _ _P_ 
+2  _ _ _ P
+1 _ _ _ q 
+
+  abcdefgh
+Checkmate! Black wins!
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+No game is running
+Final Score:
+White: 0
+Black: 1
