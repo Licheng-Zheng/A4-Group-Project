@@ -13,13 +13,20 @@ const int W_Win = 1;
 const int B_Win = 2;
 const int DRAW = 3;
 
+enum class PlayerType {
+    Human,
+    Computer1,
+    Computer2,
+    Computer3,
+    Computer4
+};
+
 class Game {
     Board board;
     MoveHistory history;
     Openings openingBook;
     std::vector<Move> playedMoves;
-    std::string white;
-    std::string black;
+    PlayerType players[2];
     int colour;
     int state;
     std::ostream &out;
@@ -31,8 +38,7 @@ class Game {
     int level(int player) const;
 
     public:
-        Game(const std::string &white, const std::string &black, const Board &start, int firstTurn, std::ostream &out);
-
+        Game(PlayerType white, PlayerType black, const Board &start, int firstTurn, std::ostream &out, bool useOpeningBook);
         bool isComputerTurn() const;
         bool computerMove();
         bool move(const Move&m);
@@ -40,6 +46,8 @@ class Game {
         void endGame();
         int getState() const;
         int getTurn() const;
+	void setOpeningBookEnabled(bool enabled);
+	void printHistory() const;
 };
 
 #endif

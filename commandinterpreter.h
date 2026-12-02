@@ -13,6 +13,7 @@ class Commandinterpreter {
     double blackScore;
     Board startBoard;
     int startTurn;
+    bool customSetup;
     //Starts up a new game
     void beginGame(std::istream &args, std::ostream &out);
 

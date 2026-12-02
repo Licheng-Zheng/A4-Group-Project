@@ -1,11 +1,12 @@
-
 #include "game.h"
 #include "computerlevel1.h"
 #include "computerlevel2.h"
 #include "computerlevel3.h"
 #include "computerlevel4.h"
 
-Game::Game(const std::string &white, const std::string &black, const Board &start, int firstTurn, std:: ostream &out) : board{start}, white{white}, black{black}, colour{firstTurn}, state{PLAYING} , out{out} {
+Game::Game(PlayerType white, PlayerType black, const Board &start, int firstTurn, std::ostream &out, bool useOpeningBook)
+    : board{start}, players{white, black}, colour{firstTurn}, state{PLAYING}, out{out} {
+    openingBook.setEnabled(useOpeningBook);
     out << board;
     printStatus(); // checks initial position for game end condition
 }
@@ -72,11 +73,13 @@ void Game::endGame() {
 }
 
 int Game::level(int player) const {
-    const std::string &type = (player == 0) ? white : black; //adapts type to int player
-    if (type == "computer1") return 1;
-    if (type == "computer2") return 2;
-    if (type == "computer3") return 3;
-    if (type == "computer4") return 4;
+    switch (players[player]) {
+        case PlayerType::Computer1: return 1;
+        case PlayerType::Computer2: return 2;
+        case PlayerType::Computer3: return 3;
+        case PlayerType::Computer4: return 4;
+        case PlayerType::Human: return 0;
+    }
     return 0;
 }
 
@@ -119,6 +122,33 @@ bool Game::computerMove() {
     else if (lvl == 3) chosen = chooseLevel3(level3);
     else chosen = chooseLevel4(board, colour);
     return move(chosen); //performs the move
+}
+
+void Game::setOpeningBookEnabled(bool enabled) {
+    openingBook.setEnabled(enabled);
+}
+
+void Game::printHistory() const {
+    if (playedMoves.empty()) {
+        out << "No moves have been made yet." << std::endl;
+        return;
+    }
+
+    out << "Move History:" << std::endl;
+
+    for (std::size_t i = 0; i < playedMoves.size(); ++i) {
+        const Move &m = playedMoves[i];
+
+        out << i + 1 << ". "
+            << m.prev.toString() << " -> "
+            << m.next.toString();
+
+        if (m.promotion != '\0') {
+            out << " = " << m.promotion;
+        }
+
+        out << std::endl;
+    }
 }
 
 int Game::getState() const { return state;}
